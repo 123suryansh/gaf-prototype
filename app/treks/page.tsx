@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { supabase } from "@/lib/supabaseClient";
 import TrekCarousel from "@/app/components/TrekCarousel";
+import Link from "next/link";
 
 export default async function Home() {
   const { data: treks, error } = await supabase
@@ -93,9 +94,11 @@ export default async function Home() {
                     ₹{trek.price}
                   </p>
 
+                <Link href={`/treks/${trek.slug}`}>
                   <button className="w-full bg-[#1E90FF] hover:bg-[#0A75CC] text-white font-semibold py-2 rounded-lg transition">
                     View Details
                   </button>
+                </Link>
                 </div>
               </div>
             );
