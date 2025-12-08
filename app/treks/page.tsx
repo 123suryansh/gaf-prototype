@@ -9,7 +9,8 @@ export default async function Home() {
     .select(`
       *,
       trek_dates(start_date, end_date),
-      trek_images(image_url, is_primary)
+      trek_images(image_url, is_primary),
+      trek_banners(image_url, is_primary)
     `)
     .order("start_date", { foreignTable: "trek_dates", ascending: true });
 

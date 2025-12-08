@@ -1,6 +1,8 @@
 import { supabase } from "@/lib/supabaseClient";
 import Image from "next/image";
-import TrekCarousel from "@/app/components/TrekCarousel";
+import HeroCarousel from "@/app/components/HeroCarousel";
+import Link from "next/link";
+
 
 interface TrekPageProps {
   params: Promise<{ slug: string }>;
@@ -16,7 +18,8 @@ export default async function TrekDetailPage({ params }: TrekPageProps) {
     .select(`
       *,
       trek_dates(start_date, end_date),
-      trek_images(image_url, is_primary)
+      trek_images(image_url, is_primary),
+      trek_banners(image_url, is_primary)
     `)
     .eq("slug", slug)
     .single();
@@ -33,7 +36,7 @@ export default async function TrekDetailPage({ params }: TrekPageProps) {
       new Date(a.start_date).getTime() - new Date(b.start_date).getTime()
   );
 
-  const sortedImages = trek.trek_images?.sort(
+  const sortedBanners = trek.trek_banners?.sort(
     (a: any, b: any) => (b.is_primary === true) - (a.is_primary === true)
   );
 
@@ -50,13 +53,14 @@ export default async function TrekDetailPage({ params }: TrekPageProps) {
       
       {/* HERO CAROUSEL */}
       <div className="w-full h-[70vh] relative">
-        <TrekCarousel images={sortedImages} />
-        <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-          <h1 className="text-5xl font-bold text-white shadow-lg">
-            {title}
-          </h1>
-        </div>
+        <HeroCarousel images={sortedBanners} />
       </div>
+
+      {/* TITLE BELOW THE BANNER */}
+      <h1 className="text-5xl font-bold text-center mt-10 mb-6 text-[#0A3A60]">
+        {title}
+      </h1>
+
 
       {/* CONTENT WRAPPER */}
       <div className="max-w-5xl mx-auto p-8">
@@ -109,9 +113,11 @@ export default async function TrekDetailPage({ params }: TrekPageProps) {
 
         {/* FIXED BOOKING BUTTON */}
         <div className="py-10 text-center">
-          <button className="bg-[#1E90FF] hover:bg-[#0A75CC] text-white px-10 py-4 rounded-xl text-xl font-semibold transition shadow-lg">
+          <Link
+            href={`/treks/${slug}/book`}
+            className="inline-block bg-[#1E90FF] hover:bg-[#0A75CC] text-white px-10 py-4 rounded-xl text-xl font-semibold transition shadow-lg">
             Book Now
-          </button>
+          </Link>
         </div>
       </div>
     </main>

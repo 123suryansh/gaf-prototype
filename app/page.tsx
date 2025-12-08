@@ -1,8 +1,10 @@
 import Link from "next/link";
+import WelcomePopup from "@/app/components/WelcomePopup";
 
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-white text-[#0A3A60]">
+      <WelcomePopup />
 
       {/* HERO SECTION */}
       <section className="h-[80vh] flex flex-col justify-center items-center text-center bg-[url('/banner-1.webp')] bg-cover bg-center bg-no-repeat">
